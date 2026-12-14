@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function MaintenancePage() {
   const paymentFailed =
-    (process.env.PAYMENT_FAILED ?? "true").trim().toLowerCase() === "true";
+    (process.env.PAYMENT_FAILED ?? "false").trim().toLowerCase() === "true";
 
   return <LocalizedStatusPage kind="maintenance" paymentFailed={paymentFailed} />;
 }

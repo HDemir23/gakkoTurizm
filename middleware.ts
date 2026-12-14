@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// Fail closed: yeni bir deployment'ta degisken unutulursa site normal yayina acilmaz.
+// Bakim modu yalnizca PAYMENT_FAILED=true ile acilir.
 const paymentFailed =
-  (process.env.PAYMENT_FAILED ?? "true").trim().toLowerCase() === "true";
+  (process.env.PAYMENT_FAILED ?? "false").trim().toLowerCase() === "true";
 
 export function middleware(request: NextRequest) {
   if (!paymentFailed || request.nextUrl.pathname === "/maintenance") {

@@ -18,11 +18,12 @@ Dev server acildiginda sayfa `http://localhost:3000` adresinde calisir.
 `.env` veya hosting ortam degiskeninde asagidaki degeri kullan:
 
 ```bash
-PAYMENT_FAILED=true
+PAYMENT_FAILED=false
 ```
 
 - `true`: Tum sayfalarda bakim ekrani ve HTTP `402 Payment Required`
 - `false`: Normal web sitesi
+- Degisken tanimsizsa normal web sitesi acilir.
 
 Vercel'de de ayni isimde environment variable tanimlanmali ve deger degistikten
 sonra deployment yeniden baslatilmalidir.
